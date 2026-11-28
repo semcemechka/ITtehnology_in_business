@@ -1,0 +1,84 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #333;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+.hero-section {
+    background-color: #fff;
+}
+
+.hero-img {
+    max-width: 300px;
+    width: 100%;
+}
+
+.ls-1 {
+    letter-spacing: 1px;
+}
+
+.social-icons a:hover {
+    color: #0d6efd !important; 
+    transition: color 0.3s ease;
+}
+
+.stats-section .card {
+    transition: transform 0.3s ease;
+}
+
+.stats-section .card:hover {
+    transform: translateY(-5px);
+}
+
+.position-relative.pb-2::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 50px;
+    height: 3px;
+    background-color: #0d6efd;
+    border-radius: 2px;
+}
+
+.progress {
+    height: 10px;
+    border-radius: 5px;
+    background-color: #e9ecef;
+}
+
+.progress-bar {
+    border-radius: 5px;
+}
+
+.card-img-top {
+    height: 200px;
+    object-fit: cover;
+}
+
+.card:hover {
+    box-shadow: 0 .5rem 1rem rgba(0,0,0,.15)!important;
+    transition: box-shadow 0.3s ease;
+}
+
+.form-control:focus {
+    border-color: #0d6efd;
+    box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+}
+
+@media (max-width: 768px) {
+    .hero-img {
+        max-width: 200px;
+    }
+    
+    .display-4 {
+        font-size: 2.5rem;
+    }
+    
+    .h3 {
+        font-size: 1.5rem;
+    }
+}

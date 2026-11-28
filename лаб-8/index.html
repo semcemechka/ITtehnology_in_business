@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Иван Смирнов - Веб-разработчик</title>
+    <!-- Подключение Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Подключение Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <!-- Пользовательские стили -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-bs-spy="scroll" data-bs-target="#mainNavbar" data-bs-offset="100">
+
+    <nav id="mainNavbar" class="navbar navbar-expand-lg navbar-light bg-white fixed-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-primary" href="#">IS</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="#hero">Главная</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">Обо мне</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#skills">Навыки</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#experience">Опыт</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#projects">Проекты</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Контакты</a></li>
+                </ul>
+                <a href="#contact" class="btn btn-primary ms-lg-3 mt-2 mt-lg-0">Связаться</a>
+            </div>
+        </div>
+    </nav>
+
+    <section id="hero" class="hero-section pt-5 mt-5">
+        <div class="container py-5">
+            <div class="row align-items-center">
+                <div class="col-lg-4 text-center mb-4 mb-lg-0">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Иван Смирнов" class="img-fluid rounded shadow hero-img">
+                </div>
+                <div class="col-lg-8">
+                    <p class="text-muted text-uppercase ls-1">Привет, меня зовут</p>
+                    <h1 class="display-4 fw-bold">Иван Смирнов</h1>
+                    <h2 class="h3 text-primary fw-semibold mb-3">Веб-разработчик</h2>
+                    <p class="lead text-secondary mb-4">Создаю современные и удобные веб-приложения с использованием HTML, CSS, JavaScript и Bootstrap. Люблю чистый код и продуманный дизайн.</p>
+                    <div class="d-flex flex-wrap gap-2 mb-4">
+                        <a href="#" class="btn btn-primary btn-lg"><i class="bi bi-download me-2"></i>Скачать резюме</a>
+                        <a href="#contact" class="btn btn-outline-primary btn-lg"><i class="bi bi-envelope me-2"></i>Связаться</a>
+                    </div>
+                    <div class="social-icons">
+                        <a href="#" class="text-secondary me-3 fs-4"><i class="bi bi-github"></i></a>
+                        <a href="#" class="text-secondary me-3 fs-4"><i class="bi bi-linkedin"></i></a>
+                        <a href="#" class="text-secondary me-3 fs-4"><i class="bi bi-twitter"></i></a>
+                        <a href="#" class="text-secondary fs-4"><i class="bi bi-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats-section bg-light py-5">
+        <div class="container">
+            <div class="row g-4 text-center">
+                <div class="col-md-3 col-6">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body">
+                            <i class="bi bi-briefcase text-primary fs-1 mb-2 d-block"></i>
+                            <h3 class="fw-bold">3+</h3>
+                            <p class="text-muted mb-0">Года опыта</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body">
+                            <i class="bi bi-code-slash text-primary fs-1 mb-2 d-block"></i>
+                            <h3 class="fw-bold">10+</h3>
+                            <p class="text-muted mb-0">Реализованных проектов</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body">
+                            <i class="bi bi-people text-primary fs-1 mb-2 d-block"></i>
+                            <h3 class="fw-bold">15+</h3>
+                            <p class="text-muted mb-0">Довольных клиентов</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body">
+                            <i class="bi bi-award text-primary fs-1 mb-2 d-block"></i>
+                            <h3 class="fw-bold">5</h3>
+                            <p class="text-muted mb-0">Сертификатов</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="py-5">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-6">
+                    <h2 class="mb-4 position-relative pb-2">Обо мне<span class="position-absolute bottom-0 start-0 w-25 h-2 bg-primary rounded"></span></h2>
+                    <p class="text-secondary">Я — веб-разработчик, специализирующийся на создании адаптивных и интерактивных сайтов. Имею опыт работы с современными технологиями, люблю учиться новому и стремлюсь к созданию качественных и удобных решений для пользователей.</p>
+                    
+                    <ul class="list-group list-group-flush mt-4">
+                        <li class="list-group-item ps-0 border-0"><i class="bi bi-person me-3 text-primary"></i><strong>Возраст:</strong> 26 лет</li>
+                        <li class="list-group-item ps-0 border-0"><i class="bi bi-geo-alt me-3 text-primary"></i><strong>Город:</strong> Москва</li>
+                        <li class="list-group-item ps-0 border-0"><i class="bi bi-envelope me-3 text-primary"></i><strong>Email:</strong> ivan@example.com</li>
+                        <li class="list-group-item ps-0 border-0"><i class="bi bi-telephone me-3 text-primary"></i><strong>Телефон:</strong> +7 (999) 123-45-67</li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-6" id="skills">
+                    <h2 class="mb-4 position-relative pb-2">Мои навыки<span class="position-absolute bottom-0 start-0 w-25 h-2 bg-primary rounded"></span></h2>
+                    <div class="skill-item mb-3">
+                        <div class="d-flex justify-content-between mb-1">
+                            <span class="fw-semibold">HTML</span>
+                            <span class="text-muted">95%</span>
+                        </div>
+                        <div class="progress" role="progressbar" aria-label="HTML" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100">
+                            <div class="progress-bar bg-danger" style="width: 95%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item mb-3">
+                        <div class="d-flex justify-content-between mb-1">
+                            <span class="fw-semibold">CSS</span>
+                            <span class="text-muted">90%</span>
+                        </div>
+                        <div class="progress" role="progressbar" aria-label="CSS" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100">
+                            <div class="progress-bar bg-success" style="width: 90%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item mb-3">
+                        <div class="d-flex justify-content-between mb-1">
+                            <span class="fw-semibold">JavaScript</span>
+                            <span class="text-muted">80%</span>
+                        </div>
+                        <div class="progress" role="progressbar" aria-label="JavaScript" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100">
+                            <div class="progress-bar bg-warning" style="width: 80%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item mb-3">
+                        <div class="d-flex justify-content-between mb-1">
+                            <span class="fw-semibold">Bootstrap</span>
+                            <span class="text-muted">85%</span>
+                        </div>
+                        <div class="progress" role="progressbar" aria-label="Bootstrap" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100">
+                            <div class="progress-bar bg-info" style="width: 85%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item mb-3">
+                        <div class="d-flex justify-content-between mb-1">
+                            <span class="fw-semibold">Git</span>
+                            <span class="text-muted">75%</span>
+                        </div>
+                        <div class="progress" role="progressbar" aria-label="Git" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100">
+                            <div class="progress-bar bg-secondary" style="width: 75%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="experience" class="py-5 bg-light">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-6">
+                    <h2 class="mb-4 position-relative pb-2">Образование<span class="position-absolute bottom-0 start-0 w-25 h-2 bg-primary rounded"></span></h2>
+                    <ul class="list-group">
+                        <li class="list-group-item border-0 bg-transparent ps-0">
+                            <div class="d-flex">
+                                <div class="me-3 mt-1">
+                                    <i class="bi bi-mortarboard-fill text-primary fs-4"></i>
+                                </div>
+                                <div>
+                                    <h5 class="fw-bold mb-1">Московский государственный университет</h5>
+                                    <p class="text-muted mb-1">Факультет информационных технологий | Бакалавр</p>
+                                    <span class="badge bg-primary">2020 – 2022</span>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="list-group-item border-0 bg-transparent ps-0">
+                            <div class="d-flex">
+                                <div class="me-3 mt-1">
+                                    <i class="bi bi-mortarboard-fill text-primary fs-4"></i>
+                                </div>
+                                <div>
+                                    <h5 class="fw-bold mb-1">Колледж информационных технологий</h5>
+                                    <p class="text-muted mb-1">Специальность: Программирование | Диплом с отличием</p>
+                                    <span class="badge bg-primary">2016 – 2020</span>
+                                </div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-6">
+                    <h2 class="mb-4 position-relative pb-2">Опыт работы<span class="position-absolute bottom-0 start-0 w-25 h-2 bg-primary rounded"></span></h2>
+                    <ul class="list-group">
+                        <li class="list-group-item border-0 bg-transparent ps-0">
+                            <div class="d-flex">
+                                <div class="me-3 mt-1">
+                                    <i class="bi bi-briefcase-fill text-primary fs-4"></i>
+                                </div>
+                                <div>
+                                    <h5 class="fw-bold mb-1">Frontend-разработчик | IT Solutions</h5>
+                                    <p class="text-muted mb-1">Разработка веб-интерфейсов, работа с React, участие в крупных проектах.</p>
+                                    <span class="badge bg-success">2023 – настоящее время</span>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="list-group-item border-0 bg-transparent ps-0">
+                            <div class="d-flex">
+                                <div class="me-3 mt-1">
+                                    <i class="bi bi-briefcase-fill text-primary fs-4"></i>
+                                </div>
+                                <div>
+                                    <h5 class="fw-bold mb-1">Веб-разработчик | WebStudio</h5>
+                                    <p class="text-muted mb-1">Создание сайтов и лендингов, верстка, настройка интерактивных элементов.</p>
+                                    <span class="badge bg-success">2021 – 2023</span>
+                                </div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="py-5">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2 class="position-relative pb-2 mb-0">Мои проекты<span class="position-absolute bottom-0 start-0 w-25 h-2 bg-primary rounded"></span></h2>
+                <a href="#" class="text-decoration-none fw-semibold">Все проекты <i class="bi bi-arrow-right"></i></a>
+            </div>
+            
+            <div class="row g-4">
+                <!-- Проект 1 -->
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" class="card-img-top" alt="Сайт для бизнеса">
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold">Сайт для бизнеса</h5>
+                            <p class="card-text text-secondary small">Адаптивный сайт компании с современным дизайном.</p>
+                            <div class="mt-3">
+                                <span class="badge bg-primary bg-opacity-10 text-primary me-1">HTML</span>
+                                <span class="badge bg-primary bg-opacity-10 text-primary me-1">CSS</span>
+                                <span class="badge bg-primary bg-opacity-10 text-primary">Bootstrap</span>
+                            </div>
+                        </div>
+                        <div class="card-footer bg-transparent border-0 pb-3">
+                            <a href="#" class="stretched-link text-primary fw-semibold small"><i class="bi bi-box-arrow-up-right me-1"></i>Посмотреть проект</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" class="card-img-top" alt="Интернет-магазин">
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold">Интернет-магазин</h5>
+                            <p class="card-text text-secondary small">Учебный проект с каталогом товаров и корзиной.</p>
+                            <div class="mt-3">
+                                <span class="badge bg-primary bg-opacity-10 text-primary me-1">HTML</span>
+                                <span class="badge bg-primary bg-opacity-10 text-primary me-1">CSS</span>
+                                <span class="badge bg-primary bg-opacity-10 text-primary">JavaScript</span>
+                            </div>
+                        </div>
+                        <div class="card-footer bg-transparent border-0 pb-3">
+                            <a href="#" class="stretched-link text-primary fw-semibold small"><i class="bi bi-box-arrow-up-right me-1"></i>Посмотреть проект</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" class="card-img-top" alt="Туристический блог">
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold">Туристический блог</h5>
+                            <p class="card-text text-secondary small">Информативный блог с галереей и фильтрацией статей.</p>
+                            <div class="mt-3">
+                                <span class="badge bg-primary bg-opacity-10 text-primary me-1">Bootstrap</span>
+                                <span class="badge bg-primary bg-opacity-10 text-primary">JavaScript</span>
+                            </div>
+                        </div>
+                        <div class="card-footer bg-transparent border-0 pb-3">
+                            <a href="#" class="stretched-link text-primary fw-semibold small"><i class="bi bi-box-arrow-up-right me-1"></i>Посмотреть проект</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-5 bg-light">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="card border-0 shadow-sm p-4">
+                        <div class="text-center mb-4">
+                            <i class="bi bi-envelope-paper text-primary fs-1"></i>
+                            <h2 class="fw-bold mt-2">Свяжитесь со мной</h2>
+                            <p class="text-muted">Остались вопросы? Напишите мне, и я обязательно отвечу.</p>
+                        </div>
+                        
+                        <form>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label for="name" class="form-label">Ваше имя</label>
+                                    <input type="text" class="form-control" id="name" placeholder="Иван Иванов">
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="email" class="form-label">Email</label>
+                                    <input type="email" class="form-control" id="email" placeholder="example@mail.ru">
+                                </div>
+                                <div class="col-12">
+                                    <label for="message" class="form-label">Сообщение</label>
+                                    <textarea class="form-control" id="message" rows="4" placeholder="Ваше сообщение..."></textarea>
+                                </div>
+                                <div class="col-12 text-center mt-4">
+                                    <button type="submit" class="btn btn-primary btn-lg px-5"><i class="bi bi-send me-2"></i>Отправить сообщение</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-dark text-white py-4">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-4 text-center text-md-start mb-3 mb-md-0">
+                    <h5 class="fw-bold mb-1">Иван Смирнов</h5>
+                    <p class="text-white-50 small mb-0">Веб-разработчик</p>
+                </div>
+                <div class="col-md-4 text-center mb-3 mb-md-0">
+                    <ul class="list-inline mb-0">
+                        <li class="list-inline-item mx-2"><a href="#hero" class="text-white-50 text-decoration-none small">Главная</a></li>
+                        <li class="list-inline-item mx-2"><a href="#projects" class="text-white-50 text-decoration-none small">Проекты</a></li>
+                        <li class="list-inline-item mx-2"><a href="#contact" class="text-white-50 text-decoration-none small">Контакты</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 text-center text-md-end">
+                    <a href="#" class="text-white-50 me-3"><i class="bi bi-github fs-5"></i></a>
+                    <a href="#" class="text-white-50 me-3"><i class="bi bi-linkedin fs-5"></i></a>
+                    <a href="#" class="text-white-50 me-3"><i class="bi bi-instagram fs-5"></i></a>
+                    <a href="#" class="text-white-50"><i class="bi bi-telegram fs-5"></i></a>
+                </div>
+            </div>
+            <hr class="my-3 border-secondary">
+            <div class="text-center text-white-50 small">
+                &copy; 2026 Иван Смирнов. Все права защищены.
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>

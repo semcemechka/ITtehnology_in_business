@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Планировщик учебного дня</title>
+  <!-- Подключаем шрифт Inter для схожести с дизайном -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Боковая панель (Sidebar) -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo-icon">📅</div>
+        <span>Планировщик<br>учебного дня</span>
+      </div>
+      
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-item active">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+          Сегодня
+        </a>
+        <a href="#" class="nav-item">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+          Неделя
+        </a>
+        <a href="#" class="nav-item">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+          Задачи
+        </a>
+        <a href="#" class="nav-item">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+          Статистика
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="footer-date-box">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+          <span id="sidebarDateText">Четверг<br>16 октября 2026</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Основной контент -->
+    <main class="main-content">
+      <header class="top-bar">
+        <div class="header-titles">
+          <h1>Мой учебный день</h1>
+          <p>Планируй. Отмечай. Достигай результатов!</p>
+        </div>
+        <button class="btn btn-primary add-btn" id="addBtn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+          Добавить занятие
+        </button>
+      </header>
+
+      <!-- Панель фильтров и даты -->
+      <section class="controls-bar">
+        <div class="filters-group">
+          <button class="btn-filter active" data-filter="all">Все (5)</button>
+          <button class="btn-filter" data-filter="pending">Предстоящие (3)</button>
+          <button class="btn-filter" data-filter="done">Выполненные (2)</button>
+        </div>
+        
+        <div class="date-picker-group">
+          <button class="btn-icon" id="prevDay">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          </button>
+          <div class="date-display" id="currentDateDisplay">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+            <span id="currentDateText">16 октября 2026</span>
+          </div>
+          <button class="btn-icon" id="nextDay">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </button>
+        </div>
+      </section>
+
+      <section class="lessons-list" id="lessonsList">>
+        <div class="empty-state" id="emptyState" style="display: none;">
+          На этот день занятий нет. Добавьте первое!
+        </div>
+      </section>
+
+      <section class="stats-panel">
+        <div class="stat-circle-container">
+          <div class="circular-chart" id="progressCircle">
+            <svg viewBox="0 0 36 36">
+              <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+              <path class="circle" id="circlePath" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+              <text x="18" y="20.35" class="percentage" id="statPercentText">0%</text>
+            </svg>
+          </div>
+          <div class="stat-text-main">
+            <span class="stat-label">Выполнено занятий</span>
+            <span class="stat-value-large" id="statDoneTotal">0 из 0</span>
+          </div>
+        </div>
+
+        <div class="stat-items-grid">
+          <div class="mini-stat">
+            <div class="mini-stat-icon icon-pending">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20v-6M6 20V10M18 20V4"></path></svg>
+            </div>
+            <div class="mini-stat-info">
+              <span class="mini-stat-val" id="statPendingCount">0</span>
+              <span class="mini-stat-lbl">Предстоит</span>
+            </div>
+          </div>
+          
+          <div class="mini-stat">
+            <div class="mini-stat-icon icon-done">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+            </div>
+            <div class="mini-stat-info">
+              <span class="mini-stat-val" id="statDoneCount">0</span>
+              <span class="mini-stat-lbl">Выполнено</span>
+            </div>
+          </div>
+
+          <div class="mini-stat">
+            <div class="mini-stat-icon icon-hours">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+            </div>
+            <div class="mini-stat-info">
+              <span class="mini-stat-val" id="statHours">0 ч</span>
+              <span class="mini-stat-lbl">Учебная нагрузка</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+
+  <div class="modal-overlay" id="modalAdd">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>Добавить занятие</h2>
+        <button class="close-modal" id="closeAddModal">&times;</button>
+      </div>
+      <form id="addForm">
+        <div class="form-group">
+          <label>Название занятия *</label>
+          <input type="text" id="addName" placeholder="Например: Математика" required>
+          <span class="error-msg" id="addErrorName"></span>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Дата *</label>
+            <input type="date" id="addDate" required>
+          </div>
+          <div class="form-group">
+            <label>Время *</label>
+            <input type="time" id="addTime" required>
+            <span class="error-msg" id="addErrorTime"></span>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Аудитория</label>
+            <input type="text" id="addRoom" placeholder="Например: 301">
+          </div>
+          <div class="form-group">
+            <label>Преподаватель</label>
+            <input type="text" id="addTeacher" placeholder="ФИО преподавателя">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Описание (необязательно)</label>
+          <textarea id="addNote" placeholder="Тема, задание, дополнительная информация..."></textarea>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="cancelAddBtn">Отмена</button>
+          <button type="submit" class="btn btn-primary">Добавить</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="modalEdit">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>Редактирование занятия</h2>
+        <button class="close-modal" id="closeEditModal">&times;</button>
+      </div>
+      <form id="editForm">
+        <input type="hidden" id="editId">
+        <div class="form-group">
+          <label>Название занятия *</label>
+          <input type="text" id="editName" required>
+          <span class="error-msg" id="editErrorName"></span>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Дата *</label>
+            <input type="date" id="editDate" required>
+          </div>
+          <div class="form-group">
+            <label>Время *</label>
+            <input type="time" id="editTime" required>
+            <span class="error-msg" id="editErrorTime"></span>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Аудитория</label>
+            <input type="text" id="editRoom">
+          </div>
+          <div class="form-group">
+            <label>Преподаватель</label>
+            <input type="text" id="editTeacher">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Описание</label>
+          <textarea id="editNote"></textarea>
+        </div>
+        <div class="modal-footer edit-footer">
+          <button type="button" class="btn btn-danger-outline" id="deleteFromEditBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+            Удалить
+          </button>
+          <div class="right-actions">
+            <button type="button" class="btn btn-secondary" id="cancelEditBtn">Отмена</button>
+            <button type="submit" class="btn btn-primary">Сохранить</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="modalDeleteConfirm">
+    <div class="modal modal-small">
+      <h2>Удалить занятие?</h2>
+      <p id="deleteConfirmText">Это действие нельзя отменить.</p>
+      <div class="modal-footer center-actions">
+        <button class="btn btn-secondary" id="cancelDeleteBtn">Отмена</button>
+        <button class="btn btn-danger" id="confirmDeleteBtn">Удалить</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

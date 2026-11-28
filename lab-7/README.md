@@ -17,8 +17,9 @@
 - JavaScript (переключение видов)
 
 ## Ссылки
-- GitHub: https://github.com/semcemechka/ваш-ник.github.io
-- Демо: https://semcemechka.github.io
+- GitHub: https://github.com/semcemechka
+- Демо: https://semcemechka.github.io/sememechka.github.io
+
 
 ## Как проверить
 1. Откройте страницу на компьютере
